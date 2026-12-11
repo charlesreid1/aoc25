@@ -8,34 +8,29 @@ The program identifies invalid product IDs in given ranges. An invalid ID is any
 
 ## Files
 
-- `round1.c` - Clean C implementation
-- `round2.c` - Obfuscated version
+- `solution.c` - Obfuscated C solution, shaped like a Christmas tree
 - `Makefile` - Build automation
+- `obfuscator_prompt.md` - Prompt used to obfuscate the solution
 - `README.md` - This file
 
 ## Building
 
-### Clean version (round1):
 ```bash
-gcc -o round1 round1.c -Wall -Wextra -O2
+make              # Builds solution
+make test         # Runs solution on ../example
+make clean        # Removes the solution executable
 ```
 
-### Obfuscated version (round2):
-```bash
-gcc -o round2 round2.c -Wall -Wextra -O2
-```
+Or compile by hand:
 
-### Using Makefile:
 ```bash
-make              # Builds round1
-make clean        # Clean all executables
-make test         # Test round1 with example input
+gcc -o solution solution.c -Wall -Wextra -O2
 ```
 
 ## Usage
 
 ```bash
-./round1 <input_file>
+./solution <input_file>
 ```
 
 The input file should contain ranges in the format:
@@ -84,23 +79,22 @@ Which matches the expected result from the problem.
 To test with the provided example:
 
 ```bash
-./round1 ../example
+./solution ../example
 ```
 
 Expected output: `1227775554`
 
-## Obfuscated Version (Round 2)
+## Obfuscation
 
-The `round2.c` file contains an obfuscated version of the solution in the style of the International Obfuscated C Code Contest (IOCCC):
+`solution.c` is written in the style of the International Obfuscated C Code Contest (IOCCC):
 
 ### Obfuscation techniques used:
 1. **Structural obfuscation**: All functions merged into `main()`, complex conditional expressions
 2. **Identifier obfuscation**: Single-letter and confusing variable names
 3. **Code compression**: Minimal whitespace, combined statements
-4. **Visual shaping**: `round2.c` is formatted to visually resemble a Christmas tree when viewed in a monospace editor
+4. **Visual shaping**: `solution.c` is formatted to visually resemble a Christmas tree when viewed in a monospace editor
 
 ### Verification:
-Obfuscated version produces identical output to the clean implementation:
 ```bash
-./round2 ../example          # Output: 1227775554
+./solution ../example        # Output: 1227775554
 ```
