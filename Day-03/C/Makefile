@@ -12,10 +12,12 @@ $(TARGET): solution.c
 
 test: $(TARGET)
 	@echo "=== Testing with example input ==="
-	@./$(TARGET) < ../../example
-	@echo ""
-	@echo "=== Testing with full input ==="
-	@./$(TARGET) < ../../input
+	@./$(TARGET) < ../example
+	@if [ -f ../input ]; then \
+		echo ""; \
+		echo "=== Testing with full input ==="; \
+		./$(TARGET) < ../input; \
+	fi
 
 clean:
 	rm -f $(TARGET)
