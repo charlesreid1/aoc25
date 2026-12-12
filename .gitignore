@@ -4,3 +4,5 @@ input
 __pycache__
 *.pyc
 Day-*/Day-*.txt
+*_prompt.txt
+*_prompt.md
